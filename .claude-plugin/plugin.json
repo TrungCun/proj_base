@@ -1,7 +1,7 @@
 {
   "name": "proj-base",
   "displayName": "Project Base",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Một lệnh tạo đủ base code cho microservice agentic (Python, FastAPI, Docker), chạy được ngay.",
   "author": {
     "name": "truncus_lab"

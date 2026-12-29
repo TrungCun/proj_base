@@ -1,12 +1,14 @@
 """Tạo dự án mới từ templates/: copy file, điền tên, tạo .env, git init, cài thư viện và chạy test.
 
 Dùng:
-    python create_project.py <tên> --description "<mô tả>" [--dir <thư mục>] [--skip-install]
+    uv run --no-project create_project.py <tên> --description "<mô tả>" [--dir <thư mục>] [--skip-install]
 
 Không bao giờ ghi đè file đã có. Mã thoát khác 0 nghĩa là có bước thất bại.
 """
 import argparse
+import os
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -22,6 +24,7 @@ RENAMED_FILES = {
     "README.template.md": "README.md",
     "gitignore.template": ".gitignore",
     "dockerignore.template": ".dockerignore",
+    "python-version.template": ".python-version",
     "env.example.template": ".env.example",
 }
 EMPTY_DIRS = [
@@ -46,6 +49,11 @@ def main() -> int:
     for stream in (sys.stdout, sys.stderr):
         stream.reconfigure(encoding="utf-8", errors="replace")
     args = parse_args()
+    # NOTE: `uv run` đặt sẵn biến UV là đường dẫn của chính nó.
+    uv = os.environ.get("UV") or shutil.which("uv")
+    if uv is None:
+        print("LỖI: chưa có uv, cài theo https://docs.astral.sh/uv/ rồi chạy lại. Chưa tạo file nào.")
+        return 1
     project_dir = Path(args.dir or args.name).resolve()
 
     created, kept = copy_templates(project_dir, args.name, args.description)
@@ -63,7 +71,7 @@ def main() -> int:
     if args.skip_install:
         print("Bỏ qua cài thư viện và test.")
         return 0
-    return install_and_test(project_dir)
+    return install_and_test(project_dir, uv)
 
 
 def parse_args() -> argparse.Namespace:
@@ -139,22 +147,19 @@ def init_git(project_dir: Path) -> None:
         print(f"CẢNH BÁO: không tạo được git repo: {error}")
 
 
-def install_and_test(project_dir: Path) -> int:
-    """Tạo .venv, cài thư viện rồi chạy test mẫu."""
-    scripts_dir = "Scripts" if sys.platform == "win32" else "bin"
-    venv_python = project_dir / ".venv" / scripts_dir / "python"
+def install_and_test(project_dir: Path, uv: str) -> int:
+    """Khóa phiên bản, cài thư viện vào .venv rồi chạy test mẫu."""
+    # NOTE: bỏ biến của môi trường đang bật (venv khác) để uv chỉ dùng .venv của dự án.
+    env = dict(os.environ)
+    env.pop("VIRTUAL_ENV", None)
     steps = [
-        ("tạo .venv", [sys.executable, "-m", "venv", ".venv"]),
-        (
-            "cài thư viện",
-            [venv_python, "-m", "pip", "install", "--quiet", "--disable-pip-version-check",
-             "-r", "requirements-dev.txt"],
-        ),
-        ("chạy test", [venv_python, "-m", "pytest", "-q"]),
+        ("cài thư viện", [uv, "sync", "--quiet"]),
+        # NOTE: gọi qua `python -m` vì Windows có thể chặn file pytest.exe do uv sinh ra.
+        ("chạy test", [uv, "run", "python", "-m", "pytest", "-q"]),
     ]
     for step_name, command in steps:
         print(f"Đang {step_name}...", flush=True)
-        result = subprocess.run(command, cwd=project_dir, check=False)
+        result = subprocess.run(command, cwd=project_dir, env=env, check=False)
         if result.returncode != 0:
             print(f"LỖI ở bước {step_name}. File đã tạo vẫn còn nguyên, sửa xong có thể chạy lại.")
             return 1

@@ -19,8 +19,12 @@ Toàn bộ file do script tạo từ template cố định. Không tự viết t
 3. **Chạy script**, đặt thời gian chờ 10 phút vì có bước cài thư viện:
 
    ```bash
-   python "${CLAUDE_PLUGIN_ROOT}/scripts/create_project.py" <tên> --description "<mô tả>"
+   uv run --no-project --python 3.13 "${CLAUDE_PLUGIN_ROOT}/scripts/create_project.py" <tên> --description "<mô tả>"
    ```
+
+   Máy chưa có `uv` thì dừng lại, đưa người dùng lệnh cài và chờ, không thay bằng `pip`:
+   - Windows: `winget install --id=astral-sh.uv -e`
+   - Linux/macOS: `curl -LsSf https://astral.sh/uv/install.sh | sh`
 
 4. **Báo kết quả** ngắn gọn, đúng theo output của script:
    - Vị trí dự án, test qua hay không, file nào được giữ nguyên vì đã có sẵn.

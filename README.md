@@ -17,9 +17,9 @@ Mở lại Claude Code rồi chạy:
 /proj-base:start invoice-agent Trích xuất dữ liệu từ hóa đơn
 ```
 
-Lệnh sẽ copy template, điền tên, tạo `.env`, chạy `git init`, cài thư viện vào `.venv` và chạy test mẫu. File đã có không bị ghi đè.
+Lệnh sẽ copy template, điền tên, tạo `.env`, chạy `git init`, dùng `uv` cài thư viện vào `.venv`, tạo `uv.lock` và chạy test mẫu. File đã có không bị ghi đè.
 
-Cần Python 3.13 và git; Docker chỉ cần khi chạy container.
+Cần [uv](https://docs.astral.sh/uv/) và git; uv tự tải Python 3.13 nếu máy chưa có. Docker chỉ cần khi chạy container.
 
 ## Sửa base code
 

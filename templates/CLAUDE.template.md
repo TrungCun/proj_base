@@ -4,9 +4,10 @@
 
 ## Lệnh
 
-- Chạy local: `uvicorn app.main:app --reload`
+- Chạy local: `uv run python -m uvicorn app.main:app --reload`
 - Chạy container: `docker compose up --build`
-- Test: `pytest`
+- Test: `uv run python -m pytest`
+- Thêm thư viện: `uv add <tên>`, chỉ dùng khi phát triển thì `uv add --dev <tên>`. Không dùng `pip install`, không sửa tay `uv.lock`.
 
 ## Kiến trúc
 

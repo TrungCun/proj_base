@@ -1,0 +1,30 @@
+[project]
+name = "{{PROJECT_NAME}}"
+version = "0.1.0"
+requires-python = ">=3.13"
+# Thêm hoặc gỡ thư viện bằng `uv add <tên>`, `uv remove <tên>`; phiên bản chính xác khóa trong uv.lock.
+dependencies = [
+    "fastapi>=0.170.1",
+    "loguru>=0.8.0",
+    "pydantic>=2.14.4",
+    "pydantic-settings[yaml]>=2.16.4",
+    "uvicorn>=0.58.0",
+]
+
+# Chỉ dùng khi phát triển, không vào Docker image. Thêm bằng `uv add --dev <tên>`.
+[dependency-groups]
+dev = [
+    "httpx2>=2.18.4",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
+
+[tool.uv]
+# Đây là service chạy trực tiếp, không đóng gói thành thư viện.
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = ["llm: test gọi LLM thật, chạy riêng bằng `uv run python -m pytest -m llm`"]
+addopts = "-m 'not llm'"

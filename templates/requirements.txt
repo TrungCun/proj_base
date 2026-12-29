@@ -1,6 +1,0 @@
-# Thư viện để chạy service, ghim phiên bản. Thư viện chỉ dùng khi phát triển đặt ở requirements-dev.txt.
-fastapi==0.170.1
-uvicorn==0.58.0
-pydantic==2.14.4
-pydantic-settings[yaml]==2.16.4
-loguru==0.8.0

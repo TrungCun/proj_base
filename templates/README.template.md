@@ -11,20 +11,28 @@ Tạo `.env` từ `.env.example` nếu chưa có, rồi chọn một cách:
 docker compose up --build
 
 # Local
-python -m venv .venv
-.venv\Scripts\activate          # Linux/macOS: source .venv/bin/activate
-pip install -r requirements-dev.txt
-uvicorn app.main:app --reload
+uv run python -m uvicorn app.main:app --reload
 ```
 
 - Kiểm tra: http://localhost:8000/health
 - Tài liệu API: http://localhost:8000/docs
 
+Cần [uv](https://docs.astral.sh/uv/). Lệnh `uv run` tự tạo `.venv` và cài đúng thư viện trong `uv.lock`.
+
+## Thư viện
+
+```bash
+uv add <tên>          # thư viện để chạy
+uv add --dev <tên>    # chỉ dùng khi phát triển
+```
+
+Commit cả `pyproject.toml` và `uv.lock`.
+
 ## Test
 
 ```bash
-pytest            # không gọi LLM thật
-pytest -m llm     # chỉ các test gọi LLM thật
+uv run python -m pytest            # không gọi LLM thật
+uv run python -m pytest -m llm     # chỉ các test gọi LLM thật
 ```
 
 ## Cấu hình
