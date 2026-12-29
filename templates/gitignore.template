@@ -1,0 +1,33 @@
+# Bí mật
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+docs/private/
+
+# Dữ liệu và file sinh ra khi chạy
+storage/assets/weights/*
+!storage/assets/weights/.gitkeep
+storage/runtime/*/*
+!storage/runtime/*/.gitkeep
+tests/data/large/
+trash/*
+!trash/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Máy cá nhân
+.claude/settings.local.json
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,9 @@
+# Chặn tất cả, chỉ mở những gì image cần.
+# Nhờ vậy .env, storage/, tests/, docs/, trash/ và file mới thêm không lọt vào image.
+*
+!app/
+!requirements.txt
+
+**/__pycache__/
+**/*.py[cod]
+**/.DS_Store

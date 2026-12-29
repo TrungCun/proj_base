@@ -1,0 +1,14 @@
+# Giá trị mặc định của service, được đưa lên git: KHÔNG đặt key hay mật khẩu ở đây.
+# Ghi đè bằng biến môi trường <NHÓM>_<KHÓA>, ví dụ log.level -> LOG_LEVEL.
+
+app:
+  name: "{{PROJECT_NAME}}"
+  env: dev              # dev | staging | prod
+
+log:
+  level: INFO           # DEBUG | INFO | WARNING | ERROR
+  retention_days: 14
+  file_enabled: true
+
+storage:
+  dir: storage          # đường dẫn tương đối tính từ thư mục gốc dự án

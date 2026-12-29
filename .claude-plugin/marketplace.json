@@ -1,0 +1,14 @@
+{
+  "name": "truncus-base",
+  "description": "Base code dự án của truncus_lab",
+  "owner": {
+    "name": "truncus_lab"
+  },
+  "plugins": [
+    {
+      "name": "proj-base",
+      "source": "./",
+      "description": "Một lệnh tạo đủ base code cho microservice agentic."
+    }
+  ]
+}

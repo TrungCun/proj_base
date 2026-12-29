@@ -1,0 +1,11 @@
+services:
+  app:
+    build: .
+    image: {{PROJECT_NAME}}
+    env_file: .env
+    ports:
+      - "${APP_PORT:-8000}:8000"
+    volumes:
+      - ./storage/assets:/service/storage/assets:ro
+      - ./storage/runtime:/service/storage/runtime
+    restart: unless-stopped
